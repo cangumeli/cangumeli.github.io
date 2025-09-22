@@ -22,7 +22,6 @@ body {
 .profile-section {
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #e5e5e5;
 }
 
 .profile-content {
@@ -111,7 +110,6 @@ body {
 .education-section {
     margin: 3rem 0;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #e5e5e5;
 }
 
 .education-list {
@@ -155,7 +153,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f8f9fa;
+    background-color: #ffffff;
     border-radius: 8px;
     overflow: hidden;
 }
@@ -198,6 +196,102 @@ body {
     font-style: italic;
 }
 
+/* Experience Section */
+.experience-section {
+    margin: 3rem 0;
+    padding-bottom: 2rem;
+}
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.experience-link-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.experience-link-wrapper:hover .experience-item {
+    border-color: #0066cc;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    cursor: pointer;
+}
+
+.experience-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.experience-item:hover {
+    border-color: #0066cc;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+}
+
+.experience-logo {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.experience-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.experience-info {
+    flex: 1;
+    text-align: left;
+}
+
+.experience-position {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.25rem;
+}
+
+.experience-company {
+    font-size: 1rem;
+    color: #0066cc;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.experience-year {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 0.25rem;
+}
+
+.experience-location {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 0.25rem;
+    font-weight: 400;
+}
+
+.experience-details {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
 /* Publications Section */
 .publications-section {
     margin-top: 2rem;
@@ -215,7 +309,7 @@ body {
 .publications-list {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .publication-link-wrapper {
@@ -352,7 +446,7 @@ body {
     .education-item {
         flex-direction: column;
         text-align: center;
-        gap: 1rem;
+        gap: 0.5rem;
     }
     
     .education-info {
@@ -360,8 +454,23 @@ body {
     }
     
     .education-logo {
-        width: 80px;
-        height: 80px;
+        width: 120px;
+        height: 120px;
+    }
+    
+    .experience-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.1rem;
+    }
+    
+    .experience-info {
+        text-align: center;
+    }
+    
+    .experience-logo {
+        width: 120px;
+        height: 120px;
     }
 }
 
@@ -377,6 +486,16 @@ body {
     
     .section-title {
         font-size: 1.5rem;
+    }
+    
+    .education-logo {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .experience-logo {
+        width: 100px;
+        height: 100px;
     }
 }
 

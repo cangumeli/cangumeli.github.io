@@ -21,7 +21,6 @@ body {
 /* Profile Section */
 .profile-section {
     margin-bottom: 3rem;
-    padding-bottom: 2rem;
 }
 
 .profile-content {
@@ -109,7 +108,6 @@ body {
 /* Education Section */
 .education-section {
     margin: 3rem 0;
-    padding-bottom: 2rem;
 }
 
 .education-list {
@@ -148,8 +146,8 @@ body {
 
 .education-logo {
     flex-shrink: 0;
-    width: 200px;
-    height: 200px;
+    width: 160px;
+    height: 160px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -199,7 +197,6 @@ body {
 /* Experience Section */
 .experience-section {
     margin: 3rem 0;
-    padding-bottom: 2rem;
 }
 
 .experience-list {
@@ -224,7 +221,7 @@ body {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 1.5rem;
+    padding: 0.2rem;
     border: 1px solid #e5e5e5;
     border-radius: 8px;
     background-color: #ffffff;
@@ -294,7 +291,7 @@ body {
 
 /* Publications Section */
 .publications-section {
-    margin-top: 2rem;
+    margin: 3rem 0;
 }
 
 .section-title {
@@ -454,8 +451,8 @@ body {
     }
     
     .education-logo {
-        width: 120px;
-        height: 120px;
+        width: 100px;
+        height: 100px;
     }
     
     .experience-item {
@@ -489,8 +486,8 @@ body {
     }
     
     .education-logo {
-        width: 100px;
-        height: 100px;
+        width: 80px;
+        height: 80px;
     }
     
     .experience-logo {

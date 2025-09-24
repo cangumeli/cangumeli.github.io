@@ -27,7 +27,7 @@ body {
     display: flex;
     gap: 3rem;
     margin-bottom: 1.5rem;
-    align-items: stretch;
+    align-items: flex-start;
 }
 
 .profile-image {
@@ -35,11 +35,10 @@ body {
 }
 
 .profile-image img {
-    width: 255px;
-    height: 255px;
+    width: 250px;
+    height: 250px;
     border-radius: 8px;
     object-fit: cover;
-    border: 3px solid #f0f0f0;
 }
 
 .profile-info {
@@ -90,6 +89,9 @@ body {
     border: 1px solid #e0e0e0;
     border-radius: 4px;
     transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .social-link:hover {

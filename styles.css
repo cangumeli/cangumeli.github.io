@@ -1,3 +1,66 @@
+/* Shared palette keeps every section consistent across themes. */
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --text: #333333;
+    --heading: #1a1a1a;
+    --muted: #666666;
+    --secondary: #555555;
+    --body-text: #444444;
+    --subtle: #767676;
+    --accent: #0066cc;
+    --accent-hover: #0052a3;
+    --button-background: #0066cc;
+    --button-hover: #0052a3;
+    --secondary-button: #666666;
+    --secondary-button-hover: #555555;
+    --border: #e0e0e0;
+    --shadow: rgba(0, 102, 204, 0.1);
+    --selected-background: #eaf3ff;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #15181d;
+    --text: #dce1e8;
+    --heading: #f3f5f8;
+    --muted: #b0b8c4;
+    --secondary: #c0c7d1;
+    --body-text: #cbd2dc;
+    --subtle: #a0aab8;
+    --accent: #80b9ff;
+    --accent-hover: #acd1ff;
+    --button-background: #195fae;
+    --button-hover: #1e70cb;
+    --secondary-button: #4c5768;
+    --secondary-button-hover: #5b687c;
+    --border: #343c48;
+    --shadow: rgba(0, 0, 0, 0.25);
+    --selected-background: #233950;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        color-scheme: dark;
+        --background: #15181d;
+        --text: #dce1e8;
+        --heading: #f3f5f8;
+        --muted: #b0b8c4;
+        --secondary: #c0c7d1;
+        --body-text: #cbd2dc;
+        --subtle: #a0aab8;
+        --accent: #80b9ff;
+        --accent-hover: #acd1ff;
+        --button-background: #195fae;
+        --button-hover: #1e70cb;
+        --secondary-button: #4c5768;
+        --secondary-button-hover: #5b687c;
+        --border: #343c48;
+        --shadow: rgba(0, 0, 0, 0.25);
+        --selected-background: #233950;
+    }
+}
+
 /* Reset and base styles */
 * {
     margin: 0;
@@ -14,8 +77,8 @@ html, body {
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #ffffff;
+    color: var(--text);
+    background-color: var(--background);
     width: 100%;
     position: relative;
 }
@@ -24,6 +87,44 @@ body {
     max-width: 900px;
     margin: 0 auto;
     padding: 2rem 1rem;
+}
+
+/* Compact, keyboard-accessible theme selection above the profile. */
+.theme-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.theme-selector:not([hidden]) {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.theme-selector button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.theme-selector button:hover,
+.theme-selector button[aria-pressed="true"] {
+    background: var(--selected-background);
+    color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Profile Section */
@@ -56,20 +157,20 @@ body {
 .name {
     font-size: 2.5rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--heading);
     margin-bottom: 0.5rem;
 }
 
 .title {
     font-size: 1.25rem;
     font-weight: 400;
-    color: #666;
+    color: var(--muted);
     margin-bottom: 1rem;
 }
 
 .affiliation {
     font-size: 1rem;
-    color: #555;
+    color: var(--secondary);
     margin-bottom: 1rem;
 }
 
@@ -79,7 +180,7 @@ body {
 
 .email {
     font-size: 1rem;
-    color: #0066cc;
+    color: var(--accent);
     margin-bottom: 0.75rem;
 }
 
@@ -99,11 +200,11 @@ body {
 }
 
 .social-link {
-    color: #0066cc;
+    color: var(--accent);
     text-decoration: none;
     font-size: 0.9rem;
     padding: 0.25rem 0.5rem;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--border);
     border-radius: 4px;
     transition: all 0.2s ease;
     display: flex;
@@ -112,15 +213,15 @@ body {
 }
 
 .social-link:hover {
-    background-color: #0066cc;
+    background-color: var(--button-background);
     color: white;
-    border-color: #0066cc;
+    border-color: var(--accent);
 }
 
 .bio {
     font-size: 1.1rem;
     line-height: 1.7;
-    color: #444;
+    color: var(--body-text);
     text-align: justify;
 }
 
@@ -131,19 +232,19 @@ body {
 .cv-button {
     display: inline-block;
     padding: 0.5rem 1rem;
-    background-color: #0066cc;
+    background-color: var(--button-background);
     color: white;
     text-decoration: none;
     border-radius: 4px;
     font-size: 0.9rem;
     font-weight: 500;
     transition: all 0.2s ease;
-    border: 1px solid #0066cc;
+    border: 1px solid var(--accent);
 }
 
 .cv-button:hover {
-    background-color: #0052a3;
-    border-color: #0052a3;
+    background-color: var(--button-hover);
+    border-color: var(--accent-hover);
 }
 
 /* Education Section */
@@ -164,8 +265,8 @@ body {
 }
 
 .education-link-wrapper:hover .education-item {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
     cursor: pointer;
 }
 
@@ -174,15 +275,15 @@ body {
     align-items: center;
     gap: 1.5rem;
     padding: 1.5rem;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: #ffffff;
+    background-color: var(--background);
     transition: all 0.2s ease;
 }
 
 .education-item:hover {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .education-logo {
@@ -212,26 +313,26 @@ body {
 .education-degree {
     font-size: 1.1rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--heading);
     margin-bottom: 0.25rem;
 }
 
 .education-school {
     font-size: 1rem;
-    color: #0066cc;
+    color: var(--accent);
     font-weight: 500;
     margin-bottom: 0.25rem;
 }
 
 .education-year {
     font-size: 0.9rem;
-    color: #888;
+    color: var(--subtle);
     margin-bottom: 0.25rem;
 }
 
 .education-details {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     font-style: italic;
 }
 
@@ -253,8 +354,8 @@ body {
 }
 
 .experience-link-wrapper:hover .experience-item {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
     cursor: pointer;
 }
 
@@ -263,15 +364,15 @@ body {
     align-items: center;
     gap: 1.5rem;
     padding: 0.2rem;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: #ffffff;
+    background-color: var(--background);
     transition: all 0.2s ease;
 }
 
 .experience-item:hover {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .experience-logo {
@@ -300,33 +401,33 @@ body {
 .experience-position {
     font-size: 1.1rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--heading);
     margin-bottom: 0.25rem;
 }
 
 .experience-company {
     font-size: 1rem;
-    color: #0066cc;
+    color: var(--accent);
     font-weight: 500;
     margin-bottom: 0.25rem;
 }
 
 .experience-year {
     font-size: 0.9rem;
-    color: #888;
+    color: var(--subtle);
     margin-bottom: 0.25rem;
 }
 
 .experience-location {
     font-size: 0.9rem;
-    color: #999;
+    color: var(--subtle);
     margin-bottom: 0.25rem;
     font-weight: 400;
 }
 
 .experience-details {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     font-style: italic;
 }
 
@@ -338,9 +439,9 @@ body {
 .section-title {
     font-size: 2rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--heading);
     margin-bottom: 2rem;
-    border-bottom: 2px solid #0066cc;
+    border-bottom: 2px solid var(--accent);
     padding-bottom: 0.5rem;
 }
 
@@ -357,49 +458,49 @@ body {
 }
 
 .publication-link-wrapper:hover .publication-item {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
     cursor: pointer;
 }
 
 .publication-item {
     padding: 1.5rem;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: #ffffff;
+    background-color: var(--background);
     transition: all 0.2s ease;
     text-align: center;
 }
 
 .publication-item:hover {
-    border-color: #0066cc;
-    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px var(--shadow);
 }
 
 .publication-title {
     font-size: 1.25rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--heading);
     margin-bottom: 0.5rem;
     line-height: 1.4;
 }
 
 .publication-authors {
     font-size: 1rem;
-    color: #666;
+    color: var(--muted);
     margin-bottom: 0.5rem;
 }
 
 .publication-venue {
     font-size: 1rem;
-    color: #0066cc;
+    color: var(--accent);
     font-weight: 500;
     margin-bottom: 0.5rem;
 }
 
 .publication-year {
     font-size: 0.9rem;
-    color: #888;
+    color: var(--subtle);
     margin-bottom: 1rem;
 }
 
@@ -413,7 +514,7 @@ body {
 .publication-link {
     display: inline-block;
     padding: 0.25rem 0.75rem;
-    background-color: #0066cc;
+    background-color: var(--button-background);
     color: white;
     text-decoration: none;
     border-radius: 4px;
@@ -423,15 +524,15 @@ body {
 }
 
 .publication-link:hover {
-    background-color: #0052a3;
+    background-color: var(--button-hover);
 }
 
 .publication-link.secondary {
-    background-color: #666;
+    background-color: var(--secondary-button);
 }
 
 .publication-link.secondary:hover {
-    background-color: #555;
+    background-color: var(--secondary-button-hover);
 }
 
 .publication-image {

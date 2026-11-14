@@ -23,7 +23,18 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         applyTheme(preference);
-        document.querySelector('.theme-selector').hidden = false;
+        const selector = document.querySelector('.theme-selector');
+        const mobileLayout = window.matchMedia('(max-width: 768px)');
+        const placeSelector = () => {
+            if (mobileLayout.matches) {
+                document.querySelector('.profile-info').prepend(selector);
+            } else {
+                document.querySelector('.cv-button-container').append(selector);
+            }
+        };
+        placeSelector();
+        mobileLayout.addEventListener('change', placeSelector);
+        selector.hidden = false;
         document.querySelectorAll('[data-theme-option]').forEach(button => {
             button.addEventListener('click', () => {
                 applyTheme(button.dataset.themeOption);

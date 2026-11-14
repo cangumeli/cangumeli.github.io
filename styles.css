@@ -89,17 +89,11 @@ body {
     padding: 2rem 1rem;
 }
 
-/* Compact, keyboard-accessible theme selection above the profile. */
-.theme-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 1rem;
-}
-
+/* Compact, keyboard-accessible theme selection within the profile. */
 .theme-selector:not([hidden]) {
     display: flex;
     gap: 2px;
-    padding: 3px;
+    padding: 2px;
     border: 1px solid var(--border);
     border-radius: 8px;
 }
@@ -107,13 +101,18 @@ body {
 .theme-selector button {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     border: 0;
     border-radius: 5px;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
+}
+
+.theme-selector svg {
+    width: 16px;
+    height: 16px;
 }
 
 .theme-selector button:hover,
@@ -226,6 +225,10 @@ body {
 }
 
 .cv-button-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 1rem;
 }
 
@@ -547,6 +550,15 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .profile-info > .theme-selector {
+        width: fit-content;
+        margin: 0 auto 0.75rem;
+    }
+
+    .cv-button-container {
+        justify-content: center;
+    }
+
     .container {
         padding: 1rem 0.5rem;
     }

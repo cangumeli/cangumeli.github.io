@@ -14,6 +14,7 @@
     --button-hover: #0052a3;
     --secondary-button: #666666;
     --secondary-button-hover: #555555;
+    --surface-hover: #f0f1f4;
     --border: #e0e0e0;
     --shadow: rgba(0, 102, 204, 0.1);
     --selected-background: #eaf3ff;
@@ -34,6 +35,7 @@
     --button-hover: #1e70cb;
     --secondary-button: #4c5768;
     --secondary-button-hover: #5b687c;
+    --surface-hover: #20242c;
     --border: #343c48;
     --shadow: rgba(0, 0, 0, 0.25);
     --selected-background: #233950;
@@ -55,6 +57,7 @@
         --button-hover: #1e70cb;
         --secondary-button: #4c5768;
         --secondary-button-hover: #5b687c;
+        --surface-hover: #20242c;
         --border: #343c48;
         --shadow: rgba(0, 0, 0, 0.25);
         --selected-background: #233950;
@@ -69,7 +72,8 @@
 }
 
 html, body {
-    overflow-x: hidden;
+    /* clip (not hidden) keeps the sticky contents bar working. */
+    overflow-x: clip;
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
 }
@@ -679,3 +683,197 @@ body {
 }
 
 
+
+/* Sticky page contents, modelled on the CADRoom3D project page. */
+html {
+    scroll-behavior: smooth;
+    --header-h: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+#top,
+#publications,
+#experience,
+#education {
+    scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--background) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: transform 0.3s ease, border-color 0.2s ease;
+}
+
+.site-header.is-scrolled {
+    border-bottom-color: var(--border);
+}
+
+.site-header.is-hidden:not(:focus-within) {
+    transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
+    }
+}
+
+.site-header-inner {
+    max-width: 900px;
+    height: var(--header-h);
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header-name {
+    color: var(--heading);
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.site-header.is-scrolled .site-header-name {
+    opacity: 1;
+}
+
+.toc {
+    position: relative;
+}
+
+.toc-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--heading);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.toc-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.toc-btn:hover,
+.toc-btn[aria-expanded="true"] {
+    background: var(--surface-hover);
+}
+
+.toc-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 190px;
+    padding: 6px;
+    list-style: none;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 10px 30px var(--shadow);
+    opacity: 0;
+    transform: translateY(-4px);
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.toc.open .toc-menu {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+.toc-menu a {
+    display: block;
+    padding: 8px 12px;
+    border-left: 2px solid transparent;
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.toc-menu a:hover {
+    background: var(--surface-hover);
+    color: var(--heading);
+}
+
+.toc-menu a.active {
+    color: var(--heading);
+    font-weight: 600;
+    border-left-color: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+@media (min-width: 769px) {
+    .toc-btn {
+        display: none;
+    }
+
+    .toc-menu {
+        position: static;
+        display: flex;
+        gap: 4px;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+        transition: none;
+    }
+
+    .toc-menu a {
+        padding: 8px 12px;
+        border-left: 0;
+        font-size: 0.92rem;
+        font-weight: 500;
+        box-shadow: inset 0 -2px 0 transparent;
+        transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .toc-menu a.active {
+        border-radius: 4px 4px 0 0;
+        box-shadow: inset 0 -2px 0 var(--accent);
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        --header-h: 56px;
+    }
+
+    .toc-btn {
+        width: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .toc-btn span {
+        display: none;
+    }
+}

@@ -56,9 +56,27 @@
 </head>
 
 <body>
+    <header class="site-header" id="site-header">
+        <div class="site-header-inner">
+            <a class="site-header-name" href="#top">Can Gümeli</a>
+            <nav class="toc" id="toc" aria-label="Page contents">
+                <button class="toc-btn" id="toc-btn" type="button" aria-expanded="false" aria-controls="toc-menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+                    <span>Contents</span>
+                </button>
+                <ul class="toc-menu" id="toc-menu">
+                    <li><a href="#top">About</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
     <div class="container">
         <!-- Profile Section -->
-        <header class="profile-section">
+        <header class="profile-section" id="top">
             <div class="profile-content">
                 <div class="profile-image">
                     <img src="images/profile.jpeg" alt="Can Gümeli" id="profile-photo">
@@ -132,7 +150,7 @@
         </header>
 
         <!-- Publications Section -->
-        <section class="publications-section">
+        <section class="publications-section" id="publications">
             <h2 class="section-title">Publications</h2>
             <div class="publications-list" id="publications-list">
                 <!-- Publications are now directly in HTML for SEO -->
@@ -253,7 +271,7 @@
         </section>
 
          <!-- Experience Section -->
-        <section class="experience-section">
+        <section class="experience-section" id="experience">
             <h2 class="section-title">Experience</h2>
             <div class="experience-list">
                 <a href="https://www.niessnerlab.org/" target="_blank" class="experience-link-wrapper">
@@ -320,7 +338,7 @@
         </section>
 
         <!-- Education Section -->
-        <section class="education-section">
+        <section class="education-section" id="education">
             <h2 class="section-title">Education</h2>
             <div class="education-list">
                 <a href="https://www.tum.de/" target="_blank" class="education-link-wrapper">
@@ -357,6 +375,7 @@
 
 
     <script src="script.js"></script>
+    <script src="toc.js"></script>
 </body>
 
 </html>

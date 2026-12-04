@@ -548,6 +548,29 @@ body {
     height: auto;
 }
 
+/* Theme-specific figures: show the variant matching the active theme. */
+.img-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .img-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .img-dark {
+    display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .img-light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .img-dark {
+        display: inline;
+    }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .profile-info > .theme-selector {

@@ -93,36 +93,47 @@ body {
     padding: 2rem 1rem;
 }
 
-/* Compact, keyboard-accessible theme selection within the profile. */
-.theme-selector:not([hidden]) {
-    display: flex;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-.theme-selector button {
+/* Single theme toggle in the top menu: shows the theme a click switches to. */
+.theme-toggle {
+    appearance: none;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: var(--muted);
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--heading);
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
-.theme-selector svg {
-    width: 16px;
-    height: 16px;
+.theme-toggle:hover {
+    background: var(--surface-hover);
 }
 
-.theme-selector button:hover,
-.theme-selector button[aria-pressed="true"] {
-    background: var(--selected-background);
-    color: var(--accent);
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+        display: block;
+    }
 }
 
 :focus-visible {
@@ -577,11 +588,6 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-    .profile-info > .theme-selector {
-        width: fit-content;
-        margin: 0 auto 0.75rem;
-    }
-
     .cv-button-container {
         justify-content: center;
     }
@@ -748,6 +754,12 @@ html {
 
 .site-header.is-scrolled .site-header-name {
     opacity: 1;
+}
+
+.site-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .toc {

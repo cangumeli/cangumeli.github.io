@@ -1,55 +1,40 @@
-// Apply the saved preference before styles load to avoid a flash of the wrong theme.
+// Apply the saved choice before styles load to avoid a flash of the wrong theme.
+// Without a saved choice the page follows the system setting.
 (() => {
     const storageKey = 'theme';
-    const themes = ['system', 'light', 'dark'];
-    const normalize = value => themes.includes(value) ? value : 'system';
-    let preference = 'system';
+    const root = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const normalize = value => (value === 'light' || value === 'dark') ? value : 'system';
 
+    let saved = null;
     try {
-        preference = normalize(localStorage.getItem(storageKey));
+        saved = localStorage.getItem(storageKey);
     } catch {
-        // The selector still works when browser storage is unavailable.
+        // The toggle still works for this page when browser storage is unavailable.
     }
+    root.dataset.theme = normalize(saved);
 
-    const applyTheme = value => {
-        preference = normalize(value);
-        document.documentElement.dataset.theme = preference;
-        document.querySelectorAll('[data-theme-option]').forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.themeOption === preference));
-        });
+    const effectiveTheme = () => {
+        const theme = root.dataset.theme;
+        if (theme === 'light' || theme === 'dark') return theme;
+        return systemDark.matches ? 'dark' : 'light';
     };
 
-    applyTheme(preference);
-
     document.addEventListener('DOMContentLoaded', () => {
-        applyTheme(preference);
-        const selector = document.querySelector('.theme-selector');
-        const mobileLayout = window.matchMedia('(max-width: 768px)');
-        const placeSelector = () => {
-            if (mobileLayout.matches) {
-                document.querySelector('.profile-info').prepend(selector);
-            } else {
-                document.querySelector('.cv-button-container').append(selector);
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try {
+                localStorage.setItem(storageKey, next);
+            } catch {
+                // Keep the choice for this page even without storage.
             }
-        };
-        placeSelector();
-        mobileLayout.addEventListener('change', placeSelector);
-        selector.hidden = false;
-        document.querySelectorAll('[data-theme-option]').forEach(button => {
-            button.addEventListener('click', () => {
-                applyTheme(button.dataset.themeOption);
-                try {
-                    localStorage.setItem(storageKey, preference);
-                } catch {
-                    // Keep the current selection for this page even without storage.
-                }
-            });
         });
     });
 
     window.addEventListener('storage', event => {
         if (event.key === storageKey || event.key === null) {
-            applyTheme(event.newValue);
+            root.dataset.theme = normalize(event.newValue);
         }
     });
 })();

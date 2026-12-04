@@ -389,7 +389,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #ffffff;
+    background-color: var(--background);
     border-radius: 8px;
     padding: 20px;
 }

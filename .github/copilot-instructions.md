@@ -10,7 +10,8 @@ This is an academic personal website project for GitHub Pages. The website featu
 ## Project Structure
 - `index.html` - Main page with profile and publications
 - `styles.css` - Styling for the website
-- `script.js` - JavaScript for interactive features
+- `theme.js` - Light/dark theme toggle
+- `toc.js` - Sticky contents menu
 - `README.md` - Setup and deployment instructions
 
 ## Development Guidelines

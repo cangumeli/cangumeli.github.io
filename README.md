@@ -30,7 +30,8 @@ Visit: [cangumeli.github.io](https://cangumeli.github.io)
 ```
 ├── index.html          # Main website content
 ├── styles.css          # Styling and responsive design
-├── script.js           # Interactive features
+├── theme.js            # Light/dark theme toggle
+├── toc.js              # Sticky contents menu
 ├── images/             # Profile and publication images
 └── README.md          # This file
 ```

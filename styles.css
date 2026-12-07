@@ -371,6 +371,15 @@ body {
     cursor: pointer;
 }
 
+.experience-chair-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.experience-chair-link:hover {
+    text-decoration: underline;
+}
+
 .experience-item {
     display: flex;
     align-items: center;
